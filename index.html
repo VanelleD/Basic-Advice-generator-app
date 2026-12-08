@@ -2,14 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Roll the dice for a fresh piece of advice. Install it and it works offline too." />
+
+    <!-- Installable app (PWA) -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#313a48" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Advice" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <!-- Google Font-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Manrope:wght@300;400;500;700;800&family=Poppins:wght@200;300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;800&display=swap"
       rel="stylesheet"
     />
 
@@ -17,48 +25,50 @@
       rel="icon"
       type="image/png"
       sizes="32x32"
-      href="./images/favicon-32x32.png"
+      href="images/favicon-32x32.png"
     />
 
-    <title>Frontend Mentor | Advice generator app</title>
+    <title>Advice Generator</title>
 
-    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-    <style>
-      .attribution {
-        font-size: 11px;
-        text-align: center;
-      }
-      .attribution a {
-        color: hsl(228, 45%, 44%);
-      }
-    </style>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="main">
       <div class="advice">
-        <h4 class="advice-title">
+        <h1 class="advice-title">
           <span>advice</span>
-          <span class="advice-id">#111</span>
-        </h4>
-        <p class="advice-text">
-          Keep coding daily and soon you'll have it at your finger tips
+          <span class="advice-id">#117</span>
+        </h1>
+        <p class="advice-text" aria-live="polite">
+          “It is easy to sit up and take notice, what's difficult is getting up and taking action.”
         </p>
-        <figure class="advice-line">
+        <p class="advice-status" role="status" hidden></p>
+        <picture class="advice-line">
+          <source media="(max-width: 600px)" srcset="images/pattern-divider-mobile.svg" />
           <img src="images/pattern-divider-desktop.svg" alt="" />
-        </figure>
+        </picture>
 
-        <div class="advice-btn">
+        <button class="advice-btn" type="button" aria-label="Get a new piece of advice">
           <img src="images/icon-dice.svg" alt="" />
-        </div>
+        </button>
+      </div>
+
+      <div class="install">
+        <button class="install-btn" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
+          Install app
+        </button>
+        <p class="install-hint" hidden>
+          To install: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.
+        </p>
       </div>
     </main>
 
     <div class="attribution">
       Challenge by
-      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener"
         >Frontend Mentor</a
-      >. Coded by <a href="#">Akem Vanelle</a>.
+      >. Coded by <a href="https://github.com/VanelleD" target="_blank" rel="noopener">Akem Vanelle</a>.
     </div>
 
     <script src="index.js"></script>
