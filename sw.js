@@ -1,6 +1,6 @@
 // Service worker: makes the app installable and lets it open offline.
 // Bump VERSION whenever app files change so users get the new copy.
-const VERSION = "v1";
+const VERSION = "v2";
 const APP_CACHE = `advice-app-${VERSION}`;
 const FONT_CACHE = "advice-fonts";
 
@@ -8,12 +8,10 @@ const APP_FILES = [
   "./",
   "./index.html",
   "./style.css",
-  "./index.js",
+  "./app.js",
   "./manifest.webmanifest",
-  "./images/icon-dice.svg",
-  "./images/pattern-divider-desktop.svg",
-  "./images/pattern-divider-mobile.svg",
-  "./images/favicon-32x32.png",
+  "./icons/favicon.svg",
+  "./icons/favicon-32.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
